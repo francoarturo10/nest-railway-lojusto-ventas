@@ -9,66 +9,86 @@
     <p align="center">
 <a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
 <a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+<a href="https://www.prisma.io/" target="_blank">
+  <img src="https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma&logoColor=white" alt="Prisma ORM" />
+</a>
 </p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Aplicacion Web: **POS-VENTAS: Toma pedidos**, para el Restaurante de comida rapida - **Lo justo**.
 
 ## Project setup
 
+Con npm instalamos 
 ```bash
-$ npm install
+$ npm i -g @nestjs/cli
+```
+Con **nest.js** creamos nuestro proyecto
+```bash
+$ nest new nombre_proyecto
+```
+Centralizar tus variables de entorno (puerto del servidor, cadena de conexión, secretos, etc.)
+```bash
+$ npm install @nestjs/config
+```
+```ts
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+
+@Module({
+  imports: [ConfigModule.forRoot({ isGlobal: true })],
+})
+export class AppModule {}
+
 ```
 
-## Compile and run the project
+
+## Instalando Prisma ORM v7.10.1
 
 ```bash
-# development
-$ npm run start
+# instalando la linea de comandos de prisma v7.10.1 el CLI
+$ npm i prisma@7
 
-# watch mode
-$ npm run start:dev
+# Es el ORM(inyeccion de dependicas), crea el servicio para transacciones
+$ npm i @prisma/client@7
 
-# production mode
-$ npm run start:prod
+# Adaptador para conectarse a PostgreSQL
+$ npm install @prisma/adapter-pg@7 pg
+
+# Agrega tipos de TypeScript para PostgreSQL como dependencia de desarrollo.
+$ npm i -D @types/pg
+
+# Inicializa prisma, y crea los archivos: prisma/schema.prisma, .env y prisma7.config.ts
+$ npx prisma init --datasource-provider postgresql
 ```
 
-## Run tests
+## Generando primera migracion a la base de datos neon
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+# Genera archivos SQL y los ejecuta directamente sobre la base de datos de NEON.
+$ npx prisma migrate dev --name init
+```
+Si tienes problemas con Prisma Client o te marca que no lo reconoce en el servicio, solo tienes
+que cambiar la carpeta raiz del proyecto, lo puedes encontrar en: 
+```json
+# tsconfig.build.json
+"compilerOptions": {
+  "rootDir": "."
+}
+```
+```bash
+# tsconfig.json
+"rootDir": "."
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Crear comunicacion para toda la aplicacion
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# convierte tu esquema de Prisma en un cliente que NestJS puede utilizar para comunicarse con PostgreSQL
+# tambien genera la carpeta generated/prisma para que el servicio src/prisma se utilice en toda la app.
+$ npx prisma generate --config ./prisma7.config.ts
 ```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
 
 ## Observability
 
