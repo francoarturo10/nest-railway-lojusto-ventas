@@ -42,6 +42,17 @@ import { ConfigModule } from '@nestjs/config';
 export class AppModule {}
 
 ```
+Para validar y transformar datos entrantes.
+
+Creacion de DTOs.
+```bash
+$ npm install class-validator class-transformer
+```
+
+Hash para las contraseñas
+```bash
+$ npm install argon2
+```
 
 
 ## Instalando Prisma ORM v7.10.1
